@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "Se usar este material, cite o trabalho como abaixo."
+title: "Desenvolvimento de uma plataforma didática para controle de nível e aplicação das estratégias ON/OFF, PI e LQR"
+type: software
+authors:
+  - family-names: "Batista"
+    given-names: "Caio Ferreira"
+  - family-names: "Souza"
+    given-names: "Nicolas Isaias Cunha de"
+  - family-names: "Miranda"
+    given-names: "Walison Alves"
+date-released: 2026-12-01
+license: MIT
+keywords:
+  - controle de nível
+  - PIC18F4550
+  - controle PI
+  - LQR
+  - ON/OFF
+  - kit didático
+preferred-citation:
+  type: thesis
+  title: "Desenvolvimento de uma plataforma didática para controle de nível e aplicação das estratégias ON/OFF, PI e LQR"
+  authors:
+    - family-names: "Batista"
+      given-names: "Caio Ferreira"
+    - family-names: "Souza"
+      given-names: "Nicolas Isaias Cunha de"
+    - family-names: "Miranda"
+      given-names: "Walison Alves"
+  institution:
+    name: "Instituto Federal de Educação, Ciência e Tecnologia de São Paulo, Câmpus Suzano"
+  year: 2026
+  thesis-type: "Trabalho de Conclusão de Curso (Engenharia de Controle e Automação)"

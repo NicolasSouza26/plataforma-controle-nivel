@@ -1,0 +1,16 @@
+# MPLAB X / C18
+*.o
+*.cof
+*.hex
+*.map
+*.lst
+nbproject/private/
+build/
+dist/
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

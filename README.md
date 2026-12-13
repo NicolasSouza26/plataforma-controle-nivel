@@ -1,106 +1,228 @@
-# Plataforma didática de controle de nível
+<h1 align="center">Plataforma didática para controle de nível</h1>
 
-Bancada de controle de nível com placa própria baseada no **PIC18F4550**. Ela mede o nível por um transmissor de 4 a 20 mA, aciona a bomba por PWM e permite trocar o algoritmo de controle sem mexer na eletrônica. Foi testada com três estratégias: **ON/OFF com histerese, PI e LQR com ação integral**.
+<p align="center">
+  Bancada de nível com placa de controle própria, três controladores prontos (ON/OFF, PI e LQR)<br>
+  e um notebook do Colab que transforma qualquer ensaio do osciloscópio em gráfico e indicadores.
+</p>
 
-Trabalho de Conclusão de Curso de Engenharia de Controle e Automação, IFSP Câmpus Suzano (2026).
+<p align="center">
+  <a href="https://colab.research.google.com/github/NicolasSouza26/plataforma-controle-nivel/blob/main/notebook/Ensaios_bancada_nivel.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir no Colab"></a>
+  <img src="https://img.shields.io/badge/microcontrolador-PIC18F4550-blue" alt="PIC18F4550">
+  <img src="https://img.shields.io/badge/c%C3%B3digo-MIT-green" alt="Licença MIT">
+  <img src="https://img.shields.io/badge/documentos-CC%20BY%204.0-lightgrey" alt="Licença CC BY 4.0">
+  <img src="https://img.shields.io/badge/IFSP-C%C3%A2mpus%20Suzano-darkgreen" alt="IFSP Suzano">
+</p>
 
-**Autores:** Caio Ferreira Batista, Nicolas Isaias Cunha de Souza e Walisson Alves Miranda
-**Orientador:** Prof. João Victor Omar Baldissera
+<p align="center">
+  ▶️ <a href="https://youtu.be/r1Mh5ILoWHw"><b>Vídeo dos ensaios ON/OFF, PI e LQR na bancada (~6 min)</b></a>
+</p>
 
-![Bancada com a placa de controle ligada ao painel](docs/img/bancada.jpg)
-
-▶️ **Vídeo dos ensaios (ON/OFF, PI e LQR, ~6 min):** [assistir no YouTube](https://youtu.be/r1Mh5ILoWHw)
+<p align="center">
+  <img src="docs/fotos/bancada_completa.jpg" width="85%" alt="Bancada de nível com a placa de controle e o osciloscópio">
+</p>
 
 ---
 
-## O que tem neste repositório
+## Sobre o projeto
 
+Este repositório reúne tudo o que foi desenvolvido no Trabalho de Conclusão de Curso de
+Engenharia de Controle e Automação do IFSP Câmpus Suzano (2026): a placa de controle, os
+firmwares, os scripts de simulação, os dados dos ensaios e os manuais de montagem.
+
+A ideia é que a bancada funcione como um **kit didático**: a eletrônica, a leitura do nível, o
+acionamento da bomba e o cálculo de energia já estão prontos, e quem quiser estudar um novo
+controlador só precisa escrever a lei de controle. Os professores de controle do câmpus já usam
+a planta para testar outros controladores além dos três deste trabalho.
+
+**Destaques**
+- Placa de face simples com PIC18F4550, condicionamento do sinal de 4 a 20 mA, PWM para a bomba de 24 V e interface isolada com o painel.
+- Três firmwares com a mesma base: **só a função `executar_controlador()` muda**.
+- Estimativa de energia de cada ensaio feita pelo próprio firmware.
+- Notebook do Colab: envie o `.rar` do osciloscópio e receba o gráfico do ensaio sobreposto à simulação, para qualquer controlador.
+- Manuais passo a passo para montar outra placa, da solda à calibração.
+- [Guia do circuito](docs/Guia_circuito_placa.pdf): cada bloco da placa explicado do zero, com o esquemático do Proteus ao lado de um circuito simplificado.
+
+---
+
+## Como funciona
+
+```mermaid
+flowchart LR
+    TQ[("Tanque superior")] --> T["Transmissor de pressão<br/>4 a 20 mA"]
+    T --> C["Condicionador<br/>LM358"]
+    C -- "AN0 (nível)" --> P["PIC18F4550<br/>ON/OFF · PI · LQR"]
+    SP["Potenciômetro<br/>de referência"] -- "AN1" --> P
+    BT["Botões LIGA/DESLIGA<br/>e boia"] -- "PC817" --> P
+    P -- "PWM ~3 kHz" --> Q["MOSFET<br/>IRLZ44N"] --> B["Motobomba 24 V"] --> TQ
+    P --> L["Display LCD 20x4"]
+    P -- "PC817" --> LP["Lâmpadas do painel"]
+    C -. "canal 1" .-> O["Osciloscópio<br/>TBS1102B"]
+    O -. "CSV" .-> N["Notebook<br/>Google Colab"]
 ```
-firmware/        código dos três controladores (PIC18F4550)
-hardware/        esquemático e leiaute (Proteus), lista de materiais
-docs/            monografia, guia do circuito, imagens
-analise/         notebook do Colab que gera as curvas dos ensaios
-```
 
-## Como a plataforma funciona
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/fotos/tanque_transmissor.jpg" alt="Tanque com régua e transmissor de pressão"><br><sub><b>Tanque</b> com régua e transmissor de pressão no fundo</sub></td>
+    <td align="center" width="33%"><img src="docs/fotos/placa_com_lcd.jpg" alt="Placa de controle montada com o display"><br><sub><b>Placa de controle V4</b> ligada à bancada</sub></td>
+    <td align="center" width="33%"><img src="docs/fotos/painel_bancada.jpg" alt="Painel da bancada"><br><sub><b>Painel</b> com LIGA, DESLIGA e lâmpadas</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/fotos/placa_montada.jpg" alt="Placa montada, lado dos componentes"><br><sub>Lado dos componentes</sub></td>
+    <td align="center"><img src="docs/fotos/placa_lado_cobre.jpg" alt="Placa, lado do cobre"><br><sub>Lado do cobre (face simples)</sub></td>
+    <td align="center"><img src="docs/fotos/display_onoff.jpg" alt="Display mostrando nível, referência e energia"><br><sub>Display: nível, referência e energia</sub></td>
+  </tr>
+</table>
 
-1. O **transmissor** no fundo do tanque converte a pressão em corrente de 4 a 20 mA. O shunt de 250 Ω do painel transforma essa corrente em tensão, de 1 a 5 V.
-2. A **placa** tira o deslocamento do sinal e o amplifica (LM358), protege a entrada com um zener de 5,1 V e entrega a tensão ao conversor AD do PIC.
-3. O **PIC** calcula o nível, roda o controlador em intervalos fixos (base de tempo de 50 ms) e aciona a bomba de 24 V por PWM, por meio de um MOSFET IRLZ44N.
-4. Os botões LIGA e DESLIGA, a bóia e as lâmpadas do painel passam por **optoacopladores PC817**, de modo que o pino do PIC nunca fica exposto aos 24 V.
-5. Um **display LCD 20×4** mostra o nível, o setpoint, o controlador ativo e a energia estimada.
+---
 
-O firmware separa o que é comum a qualquer controlador (leitura dos sensores, base de tempo, máquina de estados, intertravamentos e cálculo de energia) da lei de controle. Para testar um controlador novo, só a lei de controle muda.
+## Resultados
 
-## Hardware
+Ensaios de 30/11/2026, com degrau de referência de 0 a 55 mm. Cada controlador é comparado com a
+**sua própria simulação**: o objetivo é testar a plataforma, não escolher um vencedor.
 
-### Pinos do PIC18F4550
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/figuras/ensaio_PI.png" alt="Ensaio do PI"><br><sub><b>PI</b>: ensaio × simulação</sub></td>
+    <td align="center" width="50%"><img src="docs/figuras/ensaio_LQR.png" alt="Ensaio do LQR"><br><sub><b>LQR</b>: ensaio × simulação</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/figuras/ensaio_ONOFF.png" alt="Ensaio do ON/OFF"><br><sub><b>ON/OFF</b>: ensaio × simulação (faixas azuis: bomba ligada)</sub></td>
+    <td align="center"><img src="docs/fotos/osciloscopio_ensaio_pi.jpg" alt="Tela do osciloscópio no ensaio do PI"><br><sub>Tela do osciloscópio durante o ensaio do PI</sub></td>
+  </tr>
+</table>
 
-| Pino | Função |
+| Controlador | Tempo de subida | Acomodação (±2 mm) | Sobressinal | Erro em regime | Energia estimada |
+|---|---|---|---|---|---|
+| ON/OFF | — | — | faixa de 45 a 61 mm | — | 4.772 J em 277 s |
+| PI | 27 s | 78 s | 2,8% | +0,2 mm | 896 J em 256 s |
+| LQR | 70 s | 191 s | 0,6% | −0,8 mm | 816 J em 253 s |
+
+---
+
+## Comece por aqui
+
+<table>
+  <tr>
+    <th width="33%">📈 Quero analisar um ensaio</th>
+    <th width="33%">🧪 Quero testar outro controlador</th>
+    <th width="33%">🔧 Quero montar uma placa</th>
+  </tr>
+  <tr valign="top">
+    <td>
+      1. Ligue o osciloscópio: <b>canal 1 em AN0</b> e <b>canal 2 no potenciômetro</b>, modo de rolagem, 50 s/div.<br>
+      2. No fim do ensaio, <b>Save All</b> no pendrive.<br>
+      3. Abra o <a href="https://colab.research.google.com/github/NicolasSouza26/plataforma-controle-nivel/blob/main/notebook/Ensaios_bancada_nivel.ipynb">notebook no Colab</a>, envie a pasta em <code>.rar</code> ou <code>.zip</code> e rode.
+    </td>
+    <td>
+      1. Copie um dos arquivos de <a href="firmware"><code>firmware/</code></a>.<br>
+      2. Reescreva só a função <code>executar_controlador()</code>.<br>
+      3. Grave, faça o ensaio e, no notebook, escolha o modo <b>"Outro"</b>: ele aceita a sua lei em Python ou uma simulação do MATLAB em CSV.
+    </td>
+    <td>
+      1. Gerber, modelo 3D e lista de materiais em <a href="placa"><code>placa/</code></a>.<br>
+      2. Siga os PDFs de <a href="manuais"><code>manuais/</code></a> na ordem dos números.<br>
+      3. Calibre com o multímetro em AN0 e a régua do tanque.<br>
+      4. Para entender o porquê de cada componente, leia o <a href="docs/Guia_circuito_placa.pdf">guia do circuito</a>.
+    </td>
+  </tr>
+</table>
+
+---
+
+## Detalhes técnicos
+
+<details>
+<summary><b>A bancada</b></summary>
+
+- Tanque superior com régua em milímetros (seção de cerca de 52 cm², 1 mm ≈ 5,2 ml) e tanque inferior; a água volta por uma válvula de esfera de ½" (HV 001), mantida na mesma abertura nos ensaios.
+- Motobomba VETOR 37296, 24 V CC (resistência equivalente medida: 11 Ω).
+- Transmissor de pressão QDW90A (PT 104), 4 a 20 mA, no fundo do tanque.
+- Painel com fonte de 24 V, botões LIGA (NA) e DESLIGA (NF), lâmpadas AUTOMÁTICO e FALHA, boia de nível alto (LSAH 101) e bornes banana de 2 mm.
+</details>
+
+<details>
+<summary><b>O firmware</b></summary>
+
+| Item | Valor |
 |---|---|
-| AN0 (2) | Nível, depois do condicionador |
-| AN1 (3) | Setpoint (potenciômetro) |
-| RB0, RB1, RB2 (33 a 35) | LIGA, DESLIGA e bóia (via PC817) |
-| RC2/CCP1 (17) | PWM da bomba (gate do MOSFET) |
-| RC0, RC1 (15, 16) | Lâmpadas do painel (via PC817) |
-| PORTD, RE0, RE1 | Display LCD (8 bits, E e RS) |
-| MCLR, RB6, RB7 | Gravação pelo conector ICSP |
+| Compilador | MPLAB C18 (MPLAB X IDE) |
+| Gravação | ICSP (PICkit); vetor de interrupção em 0x0008, sem bootloader |
+| Oscilador | interno, 8 MHz |
+| Período de amostragem | 1 s (PI e LQR); 50 ms nas decisões do ON/OFF |
+| Leitura dos sensores | 8 leituras do AD por canal a cada 50 ms; PI e LQR usam a média de 1 s |
+| Nível | `h = CAL_A · V + CAL_B`, com `CAL_A = 89,39` e `CAL_B = −272,1` (V em AN0) |
+| Referência | `r = 32 · V` (potenciômetro em AN1, 0 a 160 mm) |
+| Energia | `E = Σ u²/R_bomba · Ts`, zerada no LIGA |
+| PI | `u[k] = u[k−1] + 0,19728·e[k] − 0,19199·e[k−1]` |
+| LQR | `u = 0,00695·Σe − 0,25490·h`, com integração condicional (anti-windup) |
+| ON/OFF | liga em `r − 10 mm`; desliga quando a leitura chega a `r − 8 mm` |
 
-Oscilador interno de 8 MHz, sem cristal.
+A calibração depende de cada placa: refaça com o multímetro em AN0 e a régua do tanque
+(`manuais/5_Roteiro_Ajuste_Calibracao_TCC.pdf`) e troque `CAL_A` e `CAL_B` nos três arquivos.
+</details>
 
-### Ligação ao painel
+<details>
+<summary><b>Modelo da planta</b></summary>
 
-| Ligar | Não ligar |
-|---|---|
-| PT 104 + no pino 1 do J3 | PT 104 − (já está no GND do painel) |
-| GND comum pelo borne de alimentação | Pino 2 do J3 (+24 V do transmissor) |
-| +24 V e +5 V no borne de alimentação | Borne PAINEL_24V |
-
-> ⚠️ Ligar o pino 2 do J3 ao PT 104 + coloca 24 V direto no shunt do painel (~96 mA, ~2,3 W) e pode queimá-lo.
-
-A alimentação de 24 V vem do painel, e a de 5 V de uma fonte separada; as duas se encontram em um único ponto de GND na placa.
-
-### Lista de materiais
-
-Custo de material de **cerca de R$ 222 por placa** (dezembro de 2026), sem contar a fabricação da placa de circuito impresso. A lista completa está em [`hardware/lista_de_materiais.csv`](hardware/lista_de_materiais.csv).
-
-## Firmware
-
-Há um firmware para cada estratégia em `firmware/`:
-
-| Pasta | Controlador |
-|---|---|
-| `onoff/` | ON/OFF com histerese |
-| `pi/` | PI incremental, projetado pelo lugar das raízes no plano z |
-| `lqr/` | LQR com ação integral e anti-windup |
-
-Os três usam o mesmo mapeamento de pinos e a mesma base de tempo. Para compilar, abra no MPLAB X (os fontes usam o cabeçalho `p18f4550.h`). Para gravar, use um PICkit pelo conector ICSP da placa, sem tirar o PIC do soquete.
-
-### Calibração
-
-A reta de calibração usada nos três firmwares é:
+Primeira ordem, identificada pela resposta ao degrau de 7,92 V (33% do PWM):
 
 ```
-h (mm) = 89,39 · V_AN0 − 272,1
+G(s) = 12,67 / (93,465 s + 1)        [mm/V]
 ```
 
-Ela foi obtida com seis pontos, de 10 a 110 mm, medindo a tensão no AN0 com multímetro e o nível na régua do tanque. **Vale para esta placa.** Se outra placa for montada ou os trimpots forem ajustados, refaça a calibração.
+<p align="center"><img src="docs/figuras/degrau_malha_aberta.png" width="80%" alt="Resposta ao degrau em malha aberta"></p>
 
-## Limitações conhecidas
+Os controladores foram projetados com esse modelo. Veja em "Limitações conhecidas" a observação
+sobre a constante de tempo.
+</details>
 
-- Na placa montada, o cursor do trimpot de offset (RV11) ficou em curto com o GND. O offset passou a ser descontado na calibração, e a resolução ficou em ~0,44 mm por contagem do AD, em vez dos 0,16 mm de projeto.
-- Com a bomba ligada, a leitura cai alguns milímetros. A causa provável é a corrente da bomba passando pelo mesmo cabo de GND do sinal. Para corrigir: um fio de referência dedicado ao PT 104 −, ou ler o AD com o PWM zerado.
-- No pior caso (saída do LM358 saturada), o resistor de 1 kΩ antes do zener dissipa ~0,29 W. Para uma próxima versão, use um resistor de 1/2 W.
+<details>
+<summary><b>Limitações conhecidas</b></summary>
 
-## Como citar
+- **Alimentação de 5 V:** com tudo ligado, a alimentação da placa caiu para cerca de 4,93 V. Como o AD usa a alimentação como referência, o firmware lê o nível de 4 a 5 mm acima da régua. Recomenda-se ajustar a fonte para 5,00 V nos bornes da placa ou usar referência externa.
+- **Trimpot de offset (RV11):** na placa montada, ficou sem efeito (cursor em curto com o GND). O ganho foi reduzido no RV12 (≈ 2,9) e o deslocamento é descontado no firmware; a resolução ficou em cerca de 0,44 mm por contagem.
+- **Leitura com a bomba ligada:** a leitura do nível cai cerca de 8 mm na média (até 25 mm em leituras isoladas) enquanto a bomba está em 24 V. A causa não foi confirmada; o ON/OFF compensa desligando 8 mm antes.
+- **Constante de tempo do modelo:** no registro `dados/malha_aberta/step_33.mat`, o degrau começa em t = 30 s; contada a partir do degrau, a constante de tempo é de cerca de 63 s. O valor de 93,465 s foi lido sem descontar esses 30 s. O modelo foi mantido porque o ensaio de esvaziamento da bancada atual indica cerca de 93 s em torno de 100 mm. Refazer a identificação é um bom exercício para as próximas turmas.
+- **Energia:** nos ensaios de 30/11, a energia é a estimada pelo firmware; o wattímetro previsto na placa não foi usado. Cada controlador foi ensaiado uma vez.
+</details>
 
-Se usar este material em aulas ou trabalhos, cite:
+---
 
-> BATISTA, Caio Ferreira; SOUZA, Nicolas Isaias Cunha de; MIRANDA, Walisson Alves. **Desenvolvimento de uma plataforma didática para controle de nível e aplicação das estratégias ON/OFF, PI e LQR**. 2026. Trabalho de Conclusão de Curso (Bacharelado em Engenharia de Controle e Automação) – Instituto Federal de São Paulo, Câmpus Suzano, Suzano, 2026.
+## Estrutura do repositório
 
-## Licença
+```
+plataforma-controle-nivel/
+├── firmware/            código C dos três controladores (PIC18F4550)
+├── notebook/            notebook do Colab para os ensaios
+├── simulacao/matlab/    projeto e simulação (ON/OFF, PI, LQR)
+├── dados/
+│   ├── ensaios_2026-11-30/   CSV, tela e configuração do osciloscópio
+│   └── malha_aberta/         respostas ao degrau (.mat)
+├── placa/               Gerber, STEP, DXF e lista de materiais
+├── manuais/             montagem, solda, ligação, calibração e osciloscópio
+└── docs/                figuras, fotos e guia do circuito
+```
 
-- Código (`firmware/`, `analise/`): [MIT](LICENSE)
-- Documentos, figuras e esquemáticos (`docs/`, `hardware/`): [CC BY 4.0](docs/LICENCA_DOCUMENTOS.md)
+O texto completo do TCC será adicionado em `docs/` depois da versão final.
 
-Você pode usar, modificar e redistribuir, desde que cite os autores.
+---
+
+## Equipe
+
+| | |
+|---|---|
+| **Autores** | Caio Ferreira Batista · Nicolas Isaias Cunha de Souza · Walison Alves Miranda |
+| **Orientador** | Prof. João Victor Omar Baldissera |
+| **Instituição** | Instituto Federal de São Paulo, Câmpus Suzano · Engenharia de Controle e Automação · 2026 |
+
+## Licença e como citar
+
+- **Código** (`firmware/`, `notebook/`, `simulacao/`): licença MIT, veja o arquivo [`LICENSE`](LICENSE).
+- **Documentos, figuras, fotos, dados e arquivos da placa** (`manuais/`, `docs/`, `dados/`, `placa/`): licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt_BR), veja [`LICENSE-DOCS.md`](LICENSE-DOCS.md).
+
+Pode usar, modificar e redistribuir, inclusive em aulas e relatórios, desde que cite os autores:
+
+> BATISTA, Caio Ferreira; SOUZA, Nicolas Isaias Cunha de; MIRANDA, Walison Alves.
+> *Desenvolvimento de uma plataforma didática para controle de nível e aplicação das estratégias
+> ON/OFF, PI e LQR.* Trabalho de Conclusão de Curso (Bacharelado em Engenharia de Controle e
+> Automação) – Instituto Federal de Educação, Ciência e Tecnologia de São Paulo, Câmpus Suzano, 2026.

@@ -1,0 +1,21 @@
+componente;quantidade;referencia;valor_rs;preco
+Microcontrolador PIC18F4550;1;;88,00;pago
+Display LCD 20x4;1;;49,90;pago
+Placa de fenolite 15 x 20 cm;1;;11,50;pago
+Borne com parafuso 2 vias;4;;11,20;pago
+Barra de pinos (24 de 40 pinos);1;LCD e ICSP;10,38;pago
+MOSFET IRLZ44N;1;Q1;9,63;estimado
+Optoacoplador PC817;5;U1 a U5;9,61;pago
+Borne com parafuso 3 vias;2;;6,27;estimado
+Trimpot;3;RV1, RV11, RV12;5,36;pago
+Estanho (fracao do rolo);;;4,00;estimado
+Soquetes DIP40 e DIP8;2;;4,00;estimado
+Resistores 4,7 kOhm, 330 Ohm, 1 kOhm e 22 kOhm;12;;3,00;estimado
+Resistor 10 kOhm;9;;2,25;pago
+Amplificador operacional LM358;1;U6;2,00;estimado
+Diodo Schottky 1N5822;1;D1;1,50;estimado
+Capacitores ceramicos 100 nF e 10 nF;5;;1,25;estimado
+Capacitor eletrolitico 100 uF;2;C4, C6;0,84;pago
+Diodo zener 1N4733A;1;D11;0,76;pago
+Capacitor eletrolitico 1 uF;1;C11;0,42;estimado
+Total;;;221,87;
